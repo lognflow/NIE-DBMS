@@ -86,8 +86,3 @@ Follow these instructions to set up the project locally on your machine.
 1. **Admin Access:** Navigate to `http://localhost:5173/login` and log in with the default admin credentials (`admin@nie.ac.in` / `admin123`). From the Admin Panel, you can create new auditoriums (North/South campus) and manage incoming FCFS booking requests.
 2. **Student Access:** Register a new account. Remember, the email **must** end with `@nie.ac.in`. Once logged in, you can view the availability calendar and submit a booking request.
 
-## 📂 Project Structure
-
-* `/backend/api/` - Contains the Django models, serializers, and core API views (handling FCFS logic, overlapping checks).
-* `/frontend/src/pages/` - Contains the React views (`Dashboard.jsx`, `AdminPanel.jsx`, `Login.jsx`, `Register.jsx`).
-* `/frontend/src/index.css` - Contains the entire design system and responsive mobile layouts.
