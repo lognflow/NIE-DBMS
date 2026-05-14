@@ -13,6 +13,9 @@ class User(AbstractUser):
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
 
+    class Meta:
+        db_table = 'user'
+
 class Auditorium(models.Model):
     CAMPUS_CHOICES = (
         ('north', 'North Campus'),
@@ -24,6 +27,9 @@ class Auditorium(models.Model):
     amenities = models.TextField()
     is_active = models.BooleanField(default=True)
     created_by = models.ForeignKey(User, on_delete=models.CASCADE)
+
+    class Meta:
+        db_table = 'auditorium'
 
 class Booking(models.Model):
     STATUS_CHOICES = (
@@ -40,6 +46,9 @@ class Booking(models.Model):
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
     submitted_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        db_table = 'booking'
+
 class Notification(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True, blank=True)
@@ -47,9 +56,15 @@ class Notification(models.Model):
     is_read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        db_table = 'notification'
+
 class AuditLog(models.Model):
     admin = models.ForeignKey(User, on_delete=models.CASCADE)
     action = models.CharField(max_length=255)
     target_type = models.CharField(max_length=50)
     target_id = models.IntegerField()
     performed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'auditlog'
